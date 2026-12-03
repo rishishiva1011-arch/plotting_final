@@ -1,6 +1,6 @@
-# # Exp 6 Analysis and Visualization of COVID-19 Dataset using Python
+# Exp 6 Analysis and Visualization of COVID-19 Dataset using Python
 
-**Date:**
+## **Date: 03/12/2026**
 
 ## AIM:
 
@@ -52,11 +52,126 @@ Execute the program and analyze the generated visualizations to identify meaning
 
 ## PROGRAM:
 
-*(Paste the Python code for COVID-19 Dataset Analysis and Visualization here.)*
+```
+from google.colab import files
+uploaded = files.upload()
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load dataset
+data = pd.read_csv("covid_case.csv")
+
+# Display basic information
+print("First 5 rows:")
+print(data.head())
+
+print("\nDataset Shape:")
+print(data.shape)
+
+print("\nColumn Names:")
+print(data.columns)
+
+# Check missing values
+print("\nMissing Values:")
+print(data.isnull().sum())
+
+# Remove missing values
+data = data.dropna()
+
+# Convert Date column to datetime
+data['Date'] = pd.to_datetime(data['Date'])
+
+# Total number of records
+print("\nTotal Records:", len(data))
+
+# Statistical summary
+print("\nStatistical Summary:")
+print(data.describe())
+
+# Line Graph: Global confirmed cases over time
+global_cases = data.groupby('Date')['Confirmed'].sum()
+
+plt.figure()
+plt.plot(global_cases.index, global_cases.values)
+plt.title("Global Confirmed COVID-19 Cases Over Time")
+plt.xlabel("Date")
+plt.ylabel("Confirmed Cases")
+plt.show()
+
+# Bar Chart: Top 10 countries by confirmed cases
+top10 = data.groupby('Country')['Confirmed'].sum().sort_values(ascending=False).head(10)
+
+plt.figure()
+top10.plot(kind='bar')
+plt.title("Top 10 Countries by Confirmed Cases")
+plt.xlabel("Country")
+plt.ylabel("Confirmed Cases")
+plt.show()
+
+# Pie Chart: Top 5 affected countries
+top5 = data.groupby('Country')['Confirmed'].sum().sort_values(ascending=False).head(5)
+
+plt.figure()
+plt.pie(top5, labels=top5.index, autopct='%1.1f%%')
+plt.title("Top 5 Countries Case Distribution")
+plt.show()
+
+# Scatter Plot: Confirmed vs Deaths
+plt.figure()
+plt.scatter(data['Confirmed'], data['Deaths'])
+plt.title("Confirmed Cases vs Deaths")
+plt.xlabel("Confirmed Cases")
+plt.ylabel("Deaths")
+plt.show()
+
+# Histogram: Distribution of active cases
+plt.figure()
+plt.hist(data['Active'], bins=20)
+plt.title("Distribution of Active Cases")
+plt.xlabel("Active Cases")
+plt.ylabel("Frequency")
+plt.show()
+
+```
 
 ## OUTPUT:
 
 *(Paste the execution output showing the dataset information, statistical summary, and generated Line Graph, Bar Chart, Pie Chart, Scatter Plot, and Histogram.)*
+
+## Dataset Information
+
+<img width="1671" height="1014" alt="image" src="https://github.com/user-attachments/assets/0ff3943d-1c8d-4806-903b-bfe3caeeabb1" />
+
+
+## Statistical Summary
+
+<img width="1506" height="861" alt="image" src="https://github.com/user-attachments/assets/f249a607-ddf0-43fc-84c8-3013c1cd0b20" />
+
+
+## Line Graph
+
+<img width="1485" height="1059" alt="image" src="https://github.com/user-attachments/assets/ad83475d-59d9-41d8-aba5-6eda38d9d9a9" />
+
+
+## Bar Chart
+
+<img width="1500" height="1197" alt="image" src="https://github.com/user-attachments/assets/7658fbd2-3f2c-446f-80cb-b848b41ff1f5" />
+
+
+## Pie Chart
+
+<img width="1509" height="1002" alt="image" src="https://github.com/user-attachments/assets/befc865b-2575-4f44-9b79-a04245a02d97" />
+
+
+## Scatter Plot
+
+<img width="1512" height="1077" alt="image" src="https://github.com/user-attachments/assets/072c26a9-1089-4063-9db0-455964f2bf2a" />
+
+
+## Histogram
+
+<img width="1479" height="1089" alt="image" src="https://github.com/user-attachments/assets/57bb74c7-73d2-43e7-a09c-cb831c0fe44d" />
+
 
 ## RESULT:
 
