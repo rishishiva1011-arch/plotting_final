@@ -136,8 +136,6 @@ plt.show()
 
 ## OUTPUT:
 
-*(Paste the execution output showing the dataset information, statistical summary, and generated Line Graph, Bar Chart, Pie Chart, Scatter Plot, and Histogram.)*
-
 ## Dataset Information
 
 <img width="1671" height="1014" alt="image" src="https://github.com/user-attachments/assets/0ff3943d-1c8d-4806-903b-bfe3caeeabb1" />
